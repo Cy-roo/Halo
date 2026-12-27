@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Vouchers</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#e3f2fd;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:#fff}
+.header{background:#1565c0;color:#fff;padding:20px;text-align:center;font-weight:bold;font-size:20px}
+.page{display:none;padding:25px;text-align:center}
+.page.active{display:block}
+input{width:100%;padding:14px;margin:10px 0;border:1px solid #90caf9;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:15px;background:#1565c0;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin-top:15px}
+.prize{font-size:34px;color:#1565c0;font-weight:bold;margin:20px 0}
+.adminBtn{background:none;border:0;color:#1565c0;margin:15px}
+label{text-align:left;display:block;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">Gift Vouchers</div>
+
+<div class="page active" id="p1">
+<h2>Welcome to Gift Vouchers</h2>
+<p>Register and get a chance to win a gift voucher.</p>
+<button class="btn" onclick="show(2)">Next</button>
+<button class="adminBtn" onclick="show(6)">Admin Panel</button>
+</div>
+
+<div class="page" id="p2">
+<h2>Registration</h2>
+<input id="name" placeholder="Full name">
+<input id="whatsapp" placeholder="WhatsApp number e.g. 2557XXXXXXXX">
+<input id="halotel" placeholder="Halotel number to receive gift">
+<button class="btn" onclick="registerUser()">Next</button>
+</div>
+
+<div class="page" id="p3">
+<h2>🎉 Congratulations!</h2><p>You won</p>
+<div class="prize" id="prizeText">TSh 0</div>
+<button class="btn" onclick="show(4)">Click Next to Claim Your Gift</button>
+</div>
+
+<div class="page" id="p4">
+<h2>Your Claim Code</h2>
+<p>Send this code to us on WhatsApp. Never share your Halopesa PIN or any OTP with anyone.</p>
+<div class="prize" id="claimCode"></div>
+<button class="btn" onclick="claimOnWhatsApp()">Claim on WhatsApp</button>
+<button class="btn" onclick="show(5)">Next</button>
+</div>
+
+<div class="page" id="p5">
+<h2>🎉 Congratulations!</h2>
+<p>Please wait on WhatsApp for directions on how to claim your gift, or message us on WhatsApp to claim your gift.</p>
+<button class="btn" onclick="claimOnWhatsApp()">Message Us on WhatsApp</button>
+</div>
+
+<div class="page" id="p6">
+<h2>Admin Panel</h2>
+<div id="loginBox">
+<input id="adminPass" type="password" placeholder="Admin password">
+<button class="btn" onclick="login()">Login</button>
+</div>
+<div id="settingsBox" style="display:none">
+<label>Admin WhatsApp Number</label><input id="setWhatsapp">
+<label>Minimum Gift (TSh)</label><input id="setMin" type="number">
+<label>Maximum Gift (TSh)</label><input id="setMax" type="number">
+<button class="btn" onclick="saveSettings()">Save & Apply to All Users</button>
+</div>
+<button class="adminBtn" onclick="show(1)">Back</button>
+</div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCTfZLvYRy2hMZy0CzwrSgDgDYWcpm_5aI",
+  authDomain: "gift-vouchers-33793.firebaseapp.com",
+  projectId: "gift-vouchers-33793",
+  storageBucket: "gift-vouchers-33793.firebasestorage.app",
+  messagingSenderId: "914718246854",
+  appId: "1:914718246854:web:b87cddc457965a3f6e94c7",
+  measurementId: "G-FQGY3K5V18"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let settings = {whatsapp:"255700000000", min:999, max:9999};
+let user={}, prize=0, code="";
+
+async function loadSettings(){
+  try{
+    const snap = await getDoc(doc(db,"settings","main"));
+    if(snap.exists()) settings = snap.data();
+  }catch(e){ console.log(e); }
+}
+loadSettings();
+
+window.show = n=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+};
+
+window.registerUser = async ()=>{
+  user.name=document.getElementById('name').value.trim();
+  user.whatsapp=document.getElementById('whatsapp').value.trim();
+  user.halotel=document.getElementById('halotel').value.trim();
+  if(!user.whatsapp||!user.halotel) return alert("Enter WhatsApp and Halotel number");
+
+  await loadSettings(); // get latest admin settings
+  prize=Math.floor(Math.random()*(settings.max-settings.min+1))+settings.min;
+  code="GIFT-"+Math.random().toString(36).substring(2,8).toUpperCase();
+
+  document.getElementById('prizeText').innerText="TSh "+prize.toLocaleString();
+  document.getElementById('claimCode').innerText=code;
+
+  try{ await addDoc(collection(db,"registrations"),{...user,prize,code,createdAt:new Date()}); }catch(e){}
+  show(3);
+};
+
+window.claimOnWhatsApp=()=>{
+  let msg=`Hello, I won TSh ${prize}. My claim code is ${code}. My Halotel number is ${user.halotel}`;
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+
+window.login=()=>{
+  if(document.getElementById('adminPass').value!=="admin123") return alert("Wrong password");
+  document.getElementById('loginBox').style.display="none";
+  document.getElementById('settingsBox').style.display="block";
+  document.getElementById('setWhatsapp').value=settings.whatsapp;
+  document.getElementById('setMin').value=settings.min;
+  document.getElementById('setMax').value=settings.max;
+};
+
+window.saveSettings=async ()=>{
+  settings={
+    whatsapp:document.getElementById('setWhatsapp').value.trim(),
+    min:parseInt(document.getElementById('setMin').value),
+    max:parseInt(document.getElementById('setMax').value)
+  };
+  if(settings.min>=settings.max) return alert("Min must be less than Max");
+  await setDoc(doc(db,"settings","main"),settings);
+  alert("Saved! Now applies to all users.");
+  show(1);
+};
+</script>
+</body>
+</html>
