@@ -1,397 +1,243 @@
 
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gift Direct Promotion</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gift Vouchers</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
-.app{max-width:480px;min-height:100vh;margin:auto;background:#fff;box-shadow:0 0 15px #0001;position:relative}
-header{background:linear-gradient(135deg,#a90000,#e32626);color:white;text-align:center;padding:25px 15px}
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;font-size:13px}
-.page{display:none;padding:22px}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#e3f2fd;display:flex;justify-content:center}
+.app{width:100%;max-width:430px;min-height:100vh;background:#fff}
+.header{background:#1565c0;color:#fff;padding:20px;text-align:center;font-weight:bold;font-size:20px}
+.page{display:none;padding:25px;text-align:center}
 .page.active{display:block}
-h2{color:#b00000;text-align:center}
-p{line-height:1.6}
-input,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ccc;border-radius:8px;font-size:15px;background:white}
-label{font-weight:bold;font-size:14px}
-button{width:100%;padding:14px;border:none;border-radius:8px;background:#b90000;color:white;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-button:hover{background:#8f0000}
-.gold{background:#d6a500;color:#222}
-.gold:hover{background:#bd9200}
-.notice{background:#fff4d1;border-left:4px solid #d6a500;padding:12px;border-radius:5px;font-size:13px;line-height:1.5;margin:15px 0}
-.success{background:#e9f8ed;border:1px solid #9bd5a8;padding:15px;border-radius:8px;text-align:center}
-.amount{font-size:30px;font-weight:bold;color:#b00000;margin:15px 0}
-.footer{text-align:center;padding:20px 10px;color:#888;font-size:12px;border-top:1px solid #eee}
-.lockBtn{width:auto;background:transparent;border:none;font-size:15px;opacity:.45;cursor:pointer;padding:5px 10px}
-.lockBtn:hover{opacity:1;background:transparent}
-.small{font-size:12px;color:#777}
-.admin-card{background:#fafafa;border:1px solid #ddd;border-radius:8px;padding:15px;margin-top:15px}
-.admin-card h3{color:#a90000}
-#adminApplications{overflow-x:auto;font-size:12px}
-.application{border-bottom:1px solid #ddd;padding:10px 0;overflow-wrap:anywhere}
+input{width:100%;padding:14px;margin:10px 0;border:1px solid #90caf9;border-radius:10px;font-size:16px}
+.btn{width:100%;padding:15px;background:#1565c0;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin-top:15px}
+.prize{font-size:34px;color:#1565c0;font-weight:bold;margin:20px 0}
+.adminBtn{background:none;border:0;color:#1565c0;margin:15px}
+label{text-align:left;display:block;font-weight:bold;margin-top:10px}
+
+/* Page 2 decoration */
+#p2{
+background:linear-gradient(180deg,#f1f8ff,#ffffff);
+}
+#p2 h2{
+color:#1565c0;
+margin-bottom:8px;
+}
+#p2 .form-intro{
+color:#607d8b;
+font-size:14px;
+margin-bottom:20px;
+}
+#p2 .form-card{
+background:#fff;
+padding:18px;
+border-radius:16px;
+border:1px solid #bbdefb;
+box-shadow:0 5px 18px rgba(21,101,192,0.10);
+}
+#p2 input,#p2 select{
+width:100%;
+padding:14px;
+margin:8px 0 15px;
+border:1px solid #90caf9;
+border-radius:10px;
+font-size:15px;
+background:#fff;
+outline:none;
+}
+#p2 input:focus,#p2 select:focus{
+border-color:#1565c0;
+box-shadow:0 0 0 2px rgba(21,101,192,0.10);
+}
+#p2 label{
+color:#174a7e;
+font-size:14px;
+margin-top:8px;
+}
+#p2 .btn{
+background:linear-gradient(135deg,#1565c0,#0d47a1);
+box-shadow:0 4px 10px rgba(21,101,192,0.2);
+}
 </style>
-
-<!-- Firebase config injected by Vercel build.js -->
-<script>
-window.__FIREBASE_CONFIG__ = window.__FIREBASE_CONFIG__ || {};
-</script>
 </head>
-
 <body>
 <div class="app">
+<div class="header">Gift Vouchers</div>
 
-<header>
-<h1>GIFT DIRECT PROMOTION</h1>
-<p>Mpango wa Maombi ya Msaada wa Kifedha</p>
-</header>
-
-<section class="page active" id="p1">
+<div class="page active" id="p1">
 <h2>Karibu Gift Direct Promotion</h2>
-<p>Karibu Gift Direct Promotion, mpango binafsi usio wa faida unaosaidia watu wenye uhitaji kote Tanzania.</p>
-<p>Tunapokea maombi ya msaada wa kifedha kutoka kwa watu wenye uhitaji. Kila ombi hupitiwa kulingana na maelezo yaliyotolewa na fedha zilizopo.</p>
-<p>Tuma maombi yako sasa, eleza uhitaji wako kwa ufupi, na tutayapitia kulingana na vigezo vya mpango.</p>
 
-<div class="notice">
-<b>Vigezo vya Kuomba</b><br>
-• Mtu yeyote mwenye uhitaji anaweza kuomba.<br>
-• Mwombaji awe anaishi Tanzania.<br>
-• Ombi moja tu kwa kila mtu na namba moja ya WhatsApp.<br>
-• Kutuma ombi hakumaanishi kuwa msaada umeidhinishwa.
+<p>Karibu Gift Direct Promotion, mpango binafsi usio wa faida unaosaidia watu wenye uhitaji kote Tanzania. Tunatoa msaada wa pesa kwa mtu yeyote anayehitaji msaada, baada ya kupitia maombi yake.</p>
+
+<p>Tuma maombi yako sasa, eleza uhitaji wako kwa ufupi, na tutayapitia kulingana na uhitaji na fedha zilizopo.</p>
+
+<h3>Vigezo vya Kuomba</h3>
+<p style="text-align:left">
+• Mtu yeyote mwenye uhitaji anaweza kuomba.<br><br>
+• Awe anaishi Tanzania.<br><br>
+• Maombi moja tu kwa kila mtu, kwa namba moja ya WhatsApp.
+</p>
+
+<button class="btn" onclick="show(2)">Next</button>
+<button class="adminBtn" onclick="show(6)">Admin Panel</button>
 </div>
-<button onclick="showPage(2)">Endelea Kutuma Ombi</button>
-</section>
 
-<section class="page" id="p2">
-<h2>Fomu ya Maombi</h2>
-<p>Jaza taarifa zako kwa usahihi.</p>
+<div class="page" id="p2">
+<h2>📝 Fomu ya Maombi</h2>
+<p class="form-intro">Tafadhali jaza taarifa zako kwa usahihi.</p>
 
-<form id="applicationForm">
-<label>Majina Kamili</label>
-<input id="fullName" type="text" placeholder="Andika majina yako" required>
+<div class="form-card">
 
-<label>Shughuli / Kazi</label>
-<select id="occupation" required>
-<option value="">Chagua shughuli yako</option>
-<option>Ukulima</option>
-<option>Biashara</option>
-<option>Kuajiriwa na serikali</option>
-<option>Kuajiriwa na kampuni binafsi</option>
-<option>Kazi Nyingine</option>
-<option>Sina Ajira</option>
+<label>Jina Kamili</label>
+<input id="name" placeholder="Andika jina lako kamili">
+
+<label>Kazi Unayofanya</label>
+<select id="occupation">
+<option value="">Chagua kazi yako</option>
+<option value="Ukulima">Ukulima</option>
+<option value="Biashara">Biashara</option>
+<option value="Kuajiriwa na Serikali">Kuajiriwa na serikali</option>
+<option value="Kuajiriwa na Kampuni Binafsi">Kuajiriwa na kampuni binafsi</option>
 </select>
 
-<label>Kipato cha Kila Mwezi</label>
-<select id="income" required>
-<option value="">Chagua kipato chako</option>
-<option>TSH 10,000 - 49,999</option>
-<option>TSH 50,000 - 99,999</option>
-<option>TSH 100,000 - 199,999</option>
-<option>TSH 200,000 na zaidi</option>
+<label>Malipo Unayopata kwa Mwezi</label>
+<select id="monthlyIncome">
+<option value="">Chagua kiwango cha kipato</option>
+<option value="TSH 10,000 - 49,999">TSH 10,000 - 49,999</option>
+<option value="TSH 50,000 - 99,999">TSH 50,000 - 99,999</option>
+<option value="TSH 100,000 - 199,999">TSH 100,000 - 199,999</option>
+<option value="Over TSH 200,000">Over TSH 200,000</option>
 </select>
 
 <label>Namba ya WhatsApp</label>
-<input id="phone" type="tel" placeholder="2557XXXXXXXX" required>
+<input id="whatsapp" type="tel" placeholder="Mfano: 2557XXXXXXXX">
 
-<label style="display:flex;gap:9px;align-items:flex-start;font-weight:normal">
-<input id="consent" type="checkbox" style="width:auto;margin:2px 0">
-Nakubali taarifa nilizotoa zitumike kwa ajili ya kupitia ombi langu.
-</label>
+<label>Namba ya Kupokea Zawadi</label>
+<input id="halotel" type="tel" placeholder="Ingiza namba ya simu">
 
-<button type="submit" id="submitBtn">Wasilisha Ombi</button>
-</form>
-<button class="gold" onclick="showPage(1)">Rudi Nyuma</button>
-</section>
+<button class="btn" onclick="registerUser()">Continue</button>
 
-<section class="page" id="p3">
-<h2>Hongera!</h2>
-<div class="success">
-<h3>Ombi Lako Limepokelewa</h3>
-<p>Kiasi kilichopendekezwa kwa ombi lako:</p>
-<div class="amount" id="giftAmount">TSH 0</div>
-<p class="small">Kiasi hiki ni pendekezo la awali tu. Hakimaanishi kuwa msaada umeidhinishwa au malipo yamefanyika. Uamuzi wa mwisho utafanywa baada ya uhakiki wa msimamizi.</p>
 </div>
-<button onclick="continueWhatsApp()">Endelea kupitia WhatsApp</button>
-</section>
-
-<section class="page" id="p4">
-<h2>Wasiliana Nasi</h2>
-<p>Unaweza kuendelea kupitia WhatsApp ili kupata maelezo kuhusu hatua zinazofuata za kupitia ombi lako.</p>
-<button onclick="openWhatsApp()">Fungua WhatsApp</button>
-<button class="gold" onclick="showPage(5)">Endelea</button>
-</section>
-
-<section class="page" id="p5">
-<h2>Asante!</h2>
-<div class="success">
-<h3>Asante kwa Kutuma Ombi</h3>
-<p>Taarifa zako zimepokelewa. Tafadhali subiri kupitia utaratibu wa uhakiki. Tutawasiliana nawe kupitia taarifa ulizotoa ikiwa hatua nyingine zitahitajika.</p>
 </div>
-<button onclick="showPage(1)">Rudi Mwanzo</button>
-</section>
 
-<section class="page" id="p6">
+<div class="page" id="p3">
+<h2>🎉 Congratulations!</h2><p>You won</p>
+<div class="prize" id="prizeText">TSh 0</div>
+<button class="btn" onclick="show(4)">Click Next to Claim Your Gift</button>
+</div>
+
+<div class="page" id="p4">
+<h2>Your Claim Code</h2>
+<p>Send this code to us on WhatsApp.</p>
+<div class="prize" id="claimCode"></div>
+<button class="btn" onclick="claimOnWhatsApp()">Claim on WhatsApp</button>
+<button class="btn" onclick="show(5)">Next</button>
+</div>
+
+<div class="page" id="p5">
+<h2>🎉 Congratulations!</h2>
+<p>Please wait on WhatsApp for directions on how to claim your gift, or message us on WhatsApp to claim your gift.</p>
+<button class="btn" onclick="claimOnWhatsApp()">Message Us on WhatsApp</button>
+</div>
+
+<div class="page" id="p6">
 <h2>Admin Panel</h2>
-
-<div id="loginBox" class="admin-card">
-<h3>Ingia kama Msimamizi</h3>
-<label>Nenosiri</label>
-<input id="adminPass" type="password" placeholder="Ingiza nenosiri">
-<button onclick="adminLogin()">Ingia</button>
-<button class="gold" onclick="showPage(1)">Funga</button>
+<div id="loginBox">
+<input id="adminPass" type="password" placeholder="Admin password">
+<button class="btn" onclick="login()">Login</button>
 </div>
-
 <div id="settingsBox" style="display:none">
-<div class="admin-card">
-<h3>Mipangilio ya Msaada</h3>
-<label>Namba ya WhatsApp ya Msimamizi</label>
-<input id="adminWhatsApp" type="tel" placeholder="2557XXXXXXXX">
-<label>Kiasi cha Chini (TSH)</label>
-<input id="minGift" type="number" min="0">
-<label>Kiasi cha Juu (TSH)</label>
-<input id="maxGift" type="number" min="0">
-<button onclick="saveSettings()">Hifadhi Mipangilio</button>
+<label>Admin WhatsApp Number</label><input id="setWhatsapp">
+<label>Minimum Gift (TSh)</label><input id="setMin" type="number">
+<label>Maximum Gift (TSh)</label><input id="setMax" type="number">
+<button class="btn" onclick="saveSettings()">Save & Apply to All Users</button>
 </div>
-
-<div class="admin-card">
-<h3>Maombi Yaliyopokelewa</h3>
-<button class="gold" onclick="loadApplications()">Onyesha Maombi</button>
-<div id="adminApplications"></div>
+<button class="adminBtn" onclick="show(1)">Back</button>
 </div>
-<button onclick="adminLogout()">Toka kwenye Admin Panel</button>
-</div>
-</section>
-
-<div class="footer">
-© 2026 Gift Direct Promotion. Haki zote zimehifadhiwa.
-<br><br>
-<button class="lockBtn" onclick="adminUnlock()" aria-label="Admin access">🔒</button>
-</div>
-
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import {
-getFirestore,doc,getDoc,setDoc,addDoc,
-collection,serverTimestamp,getDocs,query,
-orderBy,limit
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-const firebaseConfig = window.__FIREBASE_CONFIG__;
-
-if(!firebaseConfig || !firebaseConfig.apiKey){
-throw new Error("Firebase configuration haijapatikana. Angalia Vercel Environment Variables na build.js.");
-}
+const firebaseConfig = {
+  apiKey: "AIzaSyCTfZLvYRy2hMZy0CzwrSgDgDYWcpm_5aI",
+  authDomain: "gift-vouchers-33793.firebaseapp.com",
+  projectId: "gift-vouchers-33793",
+  storageBucket: "gift-vouchers-33793.firebasestorage.app",
+  messagingSenderId: "914718246854",
+  appId: "1:914718246854:web:b87cddc457965a3f6e94c7",
+  measurementId: "G-FQGY3K5V18"
+};
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-let currentApplicant = null;
-let currentSuggestedGift = 0;
-let settings = {whatsapp:"255700000000",min:0,max:100000};
-
-window.showPage = function(page){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById("p"+page).classList.add("active");
-window.scrollTo(0,0);
-};
+let settings = {whatsapp:"255700000000", min:999, max:9999};
+let user={}, prize=0, code="";
 
 async function loadSettings(){
-try{
-const snap=await getDoc(doc(db,"settings","main"));
-if(snap.exists()) settings={...settings,...snap.data()};
-}catch(error){console.error("Settings error:",error);}
+  try{
+    const snap = await getDoc(doc(db,"settings","main"));
+    if(snap.exists()) settings = snap.data();
+  }catch(e){ console.log(e); }
 }
-
-function formatMoney(amount){
-return "TSH "+Number(amount).toLocaleString("en-US");
-}
-
-function generateGift(min,max){
-min=Math.ceil(Number(min));
-max=Math.floor(Number(max));
-if(max<min)return min;
-return Math.floor(Math.random()*(max-min+1))+min;
-}
-
-document.getElementById("applicationForm").addEventListener("submit",async function(e){
-e.preventDefault();
-
-const name=document.getElementById("fullName").value.trim();
-const occupation=document.getElementById("occupation").value;
-const income=document.getElementById("income").value;
-const phone=document.getElementById("phone").value.trim();
-const consent=document.getElementById("consent").checked;
-
-if(!name||!occupation||!income||!phone){
-alert("Tafadhali jaza sehemu zote.");return;
-}
-if(!/^255\d{9}$/.test(phone)){
-alert("Tafadhali tumia namba sahihi ya Tanzania, mfano 255712345678.");return;
-}
-if(!consent){
-alert("Tafadhali kubali matumizi ya taarifa zako ili kuendelea.");return;
-}
-
-const submitBtn=document.getElementById("submitBtn");
-submitBtn.disabled=true;
-submitBtn.textContent="Inatuma ombi...";
-
-try{
-await loadSettings();
-currentSuggestedGift=generateGift(settings.min,settings.max);
-currentApplicant={name,occupation,income,phone,suggestedGift:currentSuggestedGift};
-
-await addDoc(collection(db,"registrations"),{
-...currentApplicant,
-status:"Inasubiri uhakiki wa msimamizi",
-createdAt:serverTimestamp()
-});
-
-document.getElementById("giftAmount").textContent=formatMoney(currentSuggestedGift);
-showPage(3);
-
-}catch(error){
-console.error(error);
-alert("Ombi halijatumwa. Tafadhali jaribu tena.");
-}finally{
-submitBtn.disabled=false;
-submitBtn.textContent="Wasilisha Ombi";
-}
-});
-
-window.continueWhatsApp=function(){
-showPage(4);
-openWhatsApp();
-};
-
-window.openWhatsApp=function(){
-if(!currentApplicant){
-alert("Hakuna taarifa za ombi zilizopatikana.");return;
-}
-
-const message=`Habari Gift Direct Promotion.
-Nimewasilisha ombi la msaada.
-
-Jina: ${currentApplicant.name}
-Shughuli: ${currentApplicant.occupation}
-Kipato: ${currentApplicant.income}
-WhatsApp: ${currentApplicant.phone}
-Kiasi kilichopendekezwa: ${formatMoney(currentSuggestedGift)}
-
-Naomba maelezo kuhusu hatua za uhakiki wa ombi langu.`;
-
-const url="https://wa.me/"+settings.whatsapp+"?text="+encodeURIComponent(message);
-window.open(url,"_blank");
-};
-
-/* ADMIN LOCK: FIVE CLICKS */
-let adminClicks=0;
-let adminTimer;
-
-window.adminUnlock=function(){
-adminClicks++;
-clearTimeout(adminTimer);
-adminTimer=setTimeout(()=>{adminClicks=0;},3000);
-
-if(adminClicks>=5){
-adminClicks=0;
-clearTimeout(adminTimer);
-document.getElementById("adminPass").value="";
-document.getElementById("loginBox").style.display="block";
-document.getElementById("settingsBox").style.display="none";
-showPage(6);
-}
-};
-
-/* DEMO LOGIN ONLY */
-window.adminLogin=async function(){
-const password=document.getElementById("adminPass").value;
-
-if(password==="admin123"){
-document.getElementById("loginBox").style.display="none";
-document.getElementById("settingsBox").style.display="block";
-await loadSettings();
-document.getElementById("adminWhatsApp").value=settings.whatsapp;
-document.getElementById("minGift").value=settings.min;
-document.getElementById("maxGift").value=settings.max;
-}else{
-alert("Nenosiri si sahihi.");
-}
-};
-
-window.adminLogout=function(){
-document.getElementById("loginBox").style.display="block";
-document.getElementById("settingsBox").style.display="none";
-document.getElementById("adminPass").value="";
-showPage(1);
-};
-
-window.saveSettings=async function(){
-const whatsapp=document.getElementById("adminWhatsApp").value.trim();
-const min=Number(document.getElementById("minGift").value);
-const max=Number(document.getElementById("maxGift").value);
-
-if(!/^255\d{9}$/.test(whatsapp)){
-alert("Weka namba sahihi ya WhatsApp ya Tanzania.");return;
-}
-if(!Number.isInteger(min)||!Number.isInteger(max)||min<0||max<min){
-alert("Hakikisha kiwango cha chini na cha juu ni sahihi.");return;
-}
-
-try{
-await setDoc(doc(db,"settings","main"),{whatsapp,min,max});
-settings={whatsapp,min,max};
-alert("Mipangilio imehifadhiwa kikamilifu.");
-}catch(error){
-console.error(error);
-alert("Imeshindikana kuhifadhi mipangilio.");
-}
-};
-
-window.loadApplications=async function(){
-const container=document.getElementById("adminApplications");
-container.textContent="Inapakia maombi...";
-
-try{
-const q=query(collection(db,"registrations"),orderBy("createdAt","desc"),limit(100));
-const snapshot=await getDocs(q);
-container.innerHTML="";
-
-if(snapshot.empty){
-container.textContent="Hakuna maombi yaliyopokelewa.";return;
-}
-
-snapshot.forEach(item=>{
-const data=item.data();
-const card=document.createElement("div");
-card.className="application";
-const details=document.createElement("p");
-
-details.textContent=
-"Jina: "+(data.name||"")+
-" | Kazi: "+(data.occupation||"")+
-" | Kipato: "+(data.income||"")+
-" | Simu: "+(data.phone||"")+
-" | Kiasi: "+formatMoney(data.suggestedGift||0)+
-" | Hali: "+(data.status||"");
-
-card.appendChild(details);
-container.appendChild(card);
-});
-
-}catch(error){
-console.error(error);
-container.textContent="Imeshindikana kupakia maombi.";
-}
-};
-
 loadSettings();
+
+window.show = n=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+};
+
+window.registerUser = async ()=>{
+  user.name=document.getElementById('name').value.trim();
+  user.occupation=document.getElementById('occupation').value;
+  user.monthlyIncome=document.getElementById('monthlyIncome').value;
+  user.whatsapp=document.getElementById('whatsapp').value.trim();
+  user.halotel=document.getElementById('halotel').value.trim();
+
+  if(!user.name||!user.occupation||!user.monthlyIncome||!user.whatsapp||!user.halotel)
+    return alert("Tafadhali jaza taarifa zote.");
+
+  await loadSettings(); // get latest admin settings
+  prize=Math.floor(Math.random()*(settings.max-settings.min+1))+settings.min;
+  code="GIFT-"+Math.random().toString(36).substring(2,8).toUpperCase();
+
+  document.getElementById('prizeText').innerText="TSh "+prize.toLocaleString();
+  document.getElementById('claimCode').innerText=code;
+
+  try{ await addDoc(collection(db,"registrations"),{...user,prize,code,createdAt:new Date()}); }catch(e){}
+  show(3);
+};
+
+window.claimOnWhatsApp=()=>{
+  let msg=`Hello, I won TSh ${prize}. My claim code is ${code}. My Halotel number is ${user.halotel}`;
+  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+};
+
+window.login=()=>{
+  if(document.getElementById('adminPass').value!=="Cyrus507.") return alert("Wrong password");
+  document.getElementById('loginBox').style.display="none";
+  document.getElementById('settingsBox').style.display="block";
+  document.getElementById('setWhatsapp').value=settings.whatsapp;
+  document.getElementById('setMin').value=settings.min;
+  document.getElementById('setMax').value=settings.max;
+};
+
+window.saveSettings=async ()=>{
+  settings={
+    whatsapp:document.getElementById('setWhatsapp').value.trim(),
+    min:parseInt(document.getElementById('setMin').value),
+    max:parseInt(document.getElementById('setMax').value)
+  };
+  if(settings.min>=settings.max) return alert("Min must be less than Max");
+  await setDoc(doc(db,"settings","main"),settings);
+  alert("Saved! Now applies to all users.");
+  show(1);
+};
 </script>
 </body>
 </html>
