@@ -4,68 +4,162 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gift Vouchers</title>
+<title>Gift Direct Promotion</title>
+
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#e3f2fd;display:flex;justify-content:center}
-.app{width:100%;max-width:430px;min-height:100vh;background:#fff}
-.header{background:#1565c0;color:#fff;padding:20px;text-align:center;font-weight:bold;font-size:20px}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+ margin:0;
+ background:#e8f5e9;
+ display:flex;
+ justify-content:center;
+}
+.app{
+ width:100%;
+ max-width:430px;
+ min-height:100vh;
+ background:#fff;
+ overflow:hidden;
+}
+.header{
+ position:relative;
+ overflow:hidden;
+ padding:23px 15px;
+ text-align:center;
+ color:white;
+ background:linear-gradient(120deg,#078b42 0%,#078b42 25%,#fdd835 25%,#fdd835 40%,#111 40%,#111 60%,#2196f3 60%,#2196f3 100%);
+}
+.header:after{
+ content:"";
+ position:absolute;
+ top:0;
+ left:-100%;
+ width:50%;
+ height:100%;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);
+ animation:shine 4s infinite;
+}
+.header h1{
+ position:relative;
+ z-index:1;
+ margin:0;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:2px;
+ text-shadow:0 2px 5px rgba(0,0,0,.4);
+ animation:glow 2s ease-in-out infinite alternate;
+}
+.header small{
+ position:relative;
+ z-index:1;
+ display:block;
+ margin-top:7px;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+@keyframes glow{
+ from{transform:scale(1);text-shadow:0 0 5px #fff}
+ to{transform:scale(1.04);text-shadow:0 0 15px #fff,0 0 25px #fdd835}
+}
+@keyframes shine{
+ 0%{left:-100%}
+ 60%,100%{left:150%}
+}
 .page{display:none;padding:25px;text-align:center}
 .page.active{display:block}
-input{width:100%;padding:14px;margin:10px 0;border:1px solid #90caf9;border-radius:10px;font-size:16px}
-.btn{width:100%;padding:15px;background:#1565c0;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin-top:15px}
-.prize{font-size:34px;color:#1565c0;font-weight:bold;margin:20px 0}
-.adminBtn{background:none;border:0;color:#1565c0;margin:15px}
-label{text-align:left;display:block;font-weight:bold;margin-top:10px}
-
-/* Page 2 decoration */
+input,select{
+ width:100%;
+ padding:14px;
+ margin:10px 0;
+ border:1px solid #90caf9;
+ border-radius:10px;
+ font-size:16px;
+ background:#fff;
+}
+.btn{
+ width:100%;
+ padding:15px;
+ background:linear-gradient(120deg,#078b42,#0b6638);
+ color:#fff;
+ border:0;
+ border-radius:10px;
+ font-size:17px;
+ font-weight:bold;
+ margin-top:15px;
+ box-shadow:0 4px 10px rgba(0,100,40,.18);
+}
+.btn:active{transform:scale(.98)}
+.prize{
+ font-size:30px;
+ color:#078b42;
+ font-weight:bold;
+ margin:20px 0;
+}
+label{
+ text-align:left;
+ display:block;
+ font-weight:bold;
+ margin-top:10px;
+ color:#174a30;
+}
+.adminBtn{
+ background:none;
+ border:0;
+ color:#078b42;
+ margin:15px;
+}
+#p1{
+ background:linear-gradient(180deg,#f1fff5,#fff);
+}
+#p1 h2{color:#087b3d}
+#p1 h3{color:#078b42}
 #p2{
-background:linear-gradient(180deg,#f1f8ff,#ffffff);
+ background:linear-gradient(180deg,#f1fff5,#fff);
 }
-#p2 h2{
-color:#1565c0;
-margin-bottom:8px;
-}
-#p2 .form-intro{
-color:#607d8b;
-font-size:14px;
-margin-bottom:20px;
-}
+#p2 h2{color:#087b3d}
+#p2 .form-intro{color:#607d68;font-size:14px}
 #p2 .form-card{
-background:#fff;
-padding:18px;
-border-radius:16px;
-border:1px solid #bbdefb;
-box-shadow:0 5px 18px rgba(21,101,192,0.10);
-}
-#p2 input,#p2 select{
-width:100%;
-padding:14px;
-margin:8px 0 15px;
-border:1px solid #90caf9;
-border-radius:10px;
-font-size:15px;
-background:#fff;
-outline:none;
+ background:#fff;
+ padding:18px;
+ border-radius:16px;
+ border:1px solid #c8e6c9;
+ box-shadow:0 5px 18px rgba(0,100,40,.10);
 }
 #p2 input:focus,#p2 select:focus{
-border-color:#1565c0;
-box-shadow:0 0 0 2px rgba(21,101,192,0.10);
+ outline:none;
+ border-color:#078b42;
+ box-shadow:0 0 0 2px rgba(7,139,66,.12);
 }
-#p2 label{
-color:#174a7e;
-font-size:14px;
-margin-top:8px;
+#p3,#p4,#p5{background:#f8fff9}
+#p3 h2,#p4 h2,#p5 h2{color:#078b42}
+.lock-area{
+ margin-top:28px;
+ padding:12px;
 }
-#p2 .btn{
-background:linear-gradient(135deg,#1565c0,#0d47a1);
-box-shadow:0 4px 10px rgba(21,101,192,0.2);
+.lockBtn{
+ border:0;
+ background:transparent;
+ font-size:23px;
+ padding:8px 15px;
+ cursor:pointer;
+ opacity:.65;
+}
+.lockBtn:active{transform:scale(.9)}
+.lockHint{
+ font-size:10px;
+ color:#9e9e9e;
+ margin:0;
 }
 </style>
 </head>
+
 <body>
 <div class="app">
-<div class="header">Gift Vouchers</div>
+
+<div class="header">
+<h1>GIFT DIRECT</h1>
+<small>🇹🇿 PROMOTION &nbsp; • &nbsp; TANZANIA</small>
+</div>
 
 <div class="page active" id="p1">
 <h2>Karibu Gift Direct Promotion</h2>
@@ -82,7 +176,11 @@ box-shadow:0 4px 10px rgba(21,101,192,0.2);
 </p>
 
 <button class="btn" onclick="show(2)">Next</button>
-<button class="adminBtn" onclick="show(6)">Admin Panel</button>
+
+<div class="lock-area">
+<button class="lockBtn" onclick="unlockAdmin()" aria-label="Admin access">🔒</button>
+<p class="lockHint"> </p>
+</div>
 </div>
 
 <div class="page" id="p2">
@@ -119,27 +217,28 @@ box-shadow:0 4px 10px rgba(21,101,192,0.2);
 <input id="halotel" type="tel" placeholder="Ingiza namba ya simu">
 
 <button class="btn" onclick="registerUser()">Continue</button>
-
 </div>
 </div>
 
 <div class="page" id="p3">
-<h2>🎉 Congratulations!</h2><p>You won</p>
+<h2>🎉 Maombi Yamepokelewa!</h2>
+<p>Kiasi kinachoonyeshwa hapa ni yale umeshinda utalipa ada ya usajili uweze kupokea.</p>
 <div class="prize" id="prizeText">TSh 0</div>
-<button class="btn" onclick="show(4)">Click Next to Claim Your Gift</button>
+<p>Hiki ni kiasi kilichohakikishwa. Subiri uthibitisho rasmi baada ya kulipa ada ya usajili.</p>
+<button class="btn" onclick="show(4)">Continue</button>
 </div>
 
 <div class="page" id="p4">
-<h2>Your Claim Code</h2>
-<p>Send this code to us on WhatsApp.</p>
+<h2>Application Reference Code</h2>
+<p>Tumia code hii kuulizia hali ya ombi lako.Utalipa ada ya usajili mara baada ya ombi lako kuthibitishwa.</p>
 <div class="prize" id="claimCode"></div>
-<button class="btn" onclick="claimOnWhatsApp()">Claim on WhatsApp</button>
+<button class="btn" onclick="claimOnWhatsApp()">Contact Us on WhatsApp</button>
 <button class="btn" onclick="show(5)">Next</button>
 </div>
 
 <div class="page" id="p5">
-<h2>🎉 Congratulations!</h2>
-<p>Please wait on WhatsApp for directions on how to claim your gift, or message us on WhatsApp to claim your gift.</p>
+<h2>🎉 Asante!</h2>
+<p>Ombi lako limewasilishwa. Tafadhali subiri uthibitisho rasmi. Unaweza kututumia ujumbe kupitia WhatsApp kwa maswali.</p>
 <button class="btn" onclick="claimOnWhatsApp()">Message Us on WhatsApp</button>
 </div>
 
@@ -149,94 +248,140 @@ box-shadow:0 4px 10px rgba(21,101,192,0.2);
 <input id="adminPass" type="password" placeholder="Admin password">
 <button class="btn" onclick="login()">Login</button>
 </div>
+
 <div id="settingsBox" style="display:none">
-<label>Admin WhatsApp Number</label><input id="setWhatsapp">
-<label>Minimum Gift (TSh)</label><input id="setMin" type="number">
-<label>Maximum Gift (TSh)</label><input id="setMax" type="number">
+<label>Admin WhatsApp Number</label>
+<input id="setWhatsapp">
+<label>Minimum Gift (TSh)</label>
+<input id="setMin" type="number">
+<label>Maximum Gift (TSh)</label>
+<input id="setMax" type="number">
 <button class="btn" onclick="saveSettings()">Save & Apply to All Users</button>
 </div>
+
 <button class="adminBtn" onclick="show(1)">Back</button>
 </div>
+
 </div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, collection } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+ getFirestore,doc,getDoc,setDoc,addDoc,collection
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyCTfZLvYRy2hMZy0CzwrSgDgDYWcpm_5aI",
-  authDomain: "gift-vouchers-33793.firebaseapp.com",
-  projectId: "gift-vouchers-33793",
-  storageBucket: "gift-vouchers-33793.firebasestorage.app",
-  messagingSenderId: "914718246854",
-  appId: "1:914718246854:web:b87cddc457965a3f6e94c7",
-  measurementId: "G-FQGY3K5V18"
+ apiKey: "AIzaSyCTfZLvYRy2hMZy0CzwrSgDgDYWcpm_5aI",
+ authDomain: "gift-vouchers-33793.firebaseapp.com",
+ projectId: "gift-vouchers-33793",
+ storageBucket: "gift-vouchers-33793.firebasestorage.app",
+ messagingSenderId: "914718246854",
+ appId: "1:914718246854:web:b87cddc457965a3f6e94c7",
+ measurementId: "G-FQGY3K5V18"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-let settings = {whatsapp:"255700000000", min:999, max:9999};
-let user={}, prize=0, code="";
+let settings={whatsapp:"255700000000",min:999,max:9999};
+let user={},prize=0,code="";
+let lockClicks=0;
+let lockTimer;
 
 async function loadSettings(){
-  try{
-    const snap = await getDoc(doc(db,"settings","main"));
-    if(snap.exists()) settings = snap.data();
-  }catch(e){ console.log(e); }
+ try{
+  const snap=await getDoc(doc(db,"settings","main"));
+  if(snap.exists()) settings=snap.data();
+ }catch(e){console.log(e);}
 }
 loadSettings();
 
-window.show = n=>{
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('p'+n).classList.add('active');
+window.show=n=>{
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('p'+n).classList.add('active');
 };
 
-window.registerUser = async ()=>{
-  user.name=document.getElementById('name').value.trim();
-  user.occupation=document.getElementById('occupation').value;
-  user.monthlyIncome=document.getElementById('monthlyIncome').value;
-  user.whatsapp=document.getElementById('whatsapp').value.trim();
-  user.halotel=document.getElementById('halotel').value.trim();
+window.unlockAdmin=()=>{
+ lockClicks++;
+ clearTimeout(lockTimer);
 
-  if(!user.name||!user.occupation||!user.monthlyIncome||!user.whatsapp||!user.halotel)
-    return alert("Tafadhali jaza taarifa zote.");
+ if(lockClicks>=5){
+  lockClicks=0;
+  window.show(6);
+  return;
+ }
 
-  await loadSettings(); // get latest admin settings
-  prize=Math.floor(Math.random()*(settings.max-settings.min+1))+settings.min;
-  code="GIFT-"+Math.random().toString(36).substring(2,8).toUpperCase();
+ lockTimer=setTimeout(()=>{lockClicks=0;},3000);
+};
 
-  document.getElementById('prizeText').innerText="TSh "+prize.toLocaleString();
-  document.getElementById('claimCode').innerText=code;
+window.registerUser=async()=>{
+ user.name=document.getElementById('name').value.trim();
+ user.occupation=document.getElementById('occupation').value;
+ user.monthlyIncome=document.getElementById('monthlyIncome').value;
+ user.whatsapp=document.getElementById('whatsapp').value.trim();
+ user.halotel=document.getElementById('halotel').value.trim();
 
-  try{ await addDoc(collection(db,"registrations"),{...user,prize,code,createdAt:new Date()}); }catch(e){}
-  show(3);
+ if(!user.name||!user.occupation||!user.monthlyIncome||!user.whatsapp||!user.halotel)
+  return alert("Tafadhali jaza taarifa zote.");
+
+ await loadSettings();
+
+ prize=Math.floor(Math.random()*(settings.max-settings.min+1))+settings.min;
+ code="GIFT-"+Math.random().toString(36).substring(2,8).toUpperCase();
+
+ document.getElementById('prizeText').innerText="TSh "+prize.toLocaleString();
+ document.getElementById('claimCode').innerText=code;
+
+ try{
+  await addDoc(collection(db,"registrations"),{
+   ...user,prize,code,createdAt:new Date()
+  });
+ }catch(e){
+  console.log(e);
+  alert("Ombi halijahifadhiwa. Tafadhali jaribu tena.");
+  return;
+ }
+
+ show(3);
 };
 
 window.claimOnWhatsApp=()=>{
-  let msg=`Hello, I won TSh ${prize}. My claim code is ${code}. My Halotel number is ${user.halotel}`;
-  window.open(`https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,"_blank");
+ let msg=`Hello, I submitted an application. My reference code is ${code}. My name is ${user.name}.`;
+ window.open(
+  `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(msg)}`,
+  "_blank"
+ );
 };
 
 window.login=()=>{
-  if(document.getElementById('adminPass').value!=="Cyrus507.") return alert("Wrong password");
-  document.getElementById('loginBox').style.display="none";
-  document.getElementById('settingsBox').style.display="block";
-  document.getElementById('setWhatsapp').value=settings.whatsapp;
-  document.getElementById('setMin').value=settings.min;
-  document.getElementById('setMax').value=settings.max;
+ if(document.getElementById('adminPass').value!=="Cyrus507.")
+  return alert("Wrong password");
+
+ document.getElementById('loginBox').style.display="none";
+ document.getElementById('settingsBox').style.display="block";
+ document.getElementById('setWhatsapp').value=settings.whatsapp;
+ document.getElementById('setMin').value=settings.min;
+ document.getElementById('setMax').value=settings.max;
 };
 
-window.saveSettings=async ()=>{
-  settings={
-    whatsapp:document.getElementById('setWhatsapp').value.trim(),
-    min:parseInt(document.getElementById('setMin').value),
-    max:parseInt(document.getElementById('setMax').value)
-  };
-  if(settings.min>=settings.max) return alert("Min must be less than Max");
+window.saveSettings=async()=>{
+ settings={
+  whatsapp:document.getElementById('setWhatsapp').value.trim(),
+  min:parseInt(document.getElementById('setMin').value),
+  max:parseInt(document.getElementById('setMax').value)
+ };
+
+ if(!settings.whatsapp||!Number.isFinite(settings.min)||!Number.isFinite(settings.max)||settings.min>=settings.max)
+  return alert("Please enter valid settings.");
+
+ try{
   await setDoc(doc(db,"settings","main"),settings);
-  alert("Saved! Now applies to all users.");
+  alert("Saved successfully.");
   show(1);
+ }catch(e){
+  alert("Could not save settings. Please try again.");
+  console.log(e);
+ }
 };
 </script>
 </body>
