@@ -1,9 +1,0 @@
-
-{
-  "name": "gift-direct-promotion",
-  "version": "1.0.0",
-  "private": true,
-  "scripts": {
-    "build": "node build.js"
-  }
-}
